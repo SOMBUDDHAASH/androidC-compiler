@@ -1,0 +1,15 @@
+# Temporary TinyCC build directory
+_tcc_build/
+
+# Gradle & Android Studio
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+*.apk
+*.ap_
+*.aab

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_root"
+    android:fitsSystemWindows="true">
+
+    <!-- Compact 44dp Top Toolbar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:background="@color/bg_toolbar"
+        android:paddingStart="10dp"
+        android:paddingEnd="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvFilename"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="middle"
+            android:fontFamily="monospace"
+            android:maxWidth="180dp"
+            android:minWidth="64dp"
+            android:singleLine="true"
+            android:text="main.c"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/toolbarActionsScroll"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <HorizontalScrollView
+            android:id="@+id/toolbarActionsScroll"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnRun"
+            app:layout_constraintStart_toEndOf="@id/tvFilename"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnUndo"
+                    style="@style/ToolbarBtn"
+                    android:enabled="false"
+                    android:text="@string/btn_undo" />
+
+                <Button
+                    android:id="@+id/btnRedo"
+                    style="@style/ToolbarBtn"
+                    android:enabled="false"
+                    android:text="@string/btn_redo" />
+
+                <Button
+                    android:id="@+id/btnFontDown"
+                    style="@style/ToolbarBtn"
+                    android:text="@string/btn_font_down" />
+
+                <Button
+                    android:id="@+id/btnFontUp"
+                    style="@style/ToolbarBtn"
+                    android:text="@string/btn_font_up" />
+
+                <Button
+                    android:id="@+id/btnConsole"
+                    style="@style/ToolbarBtn"
+                    android:background="@drawable/bg_toolbar_btn_active"
+                    android:text="@string/btn_console" />
+
+                <Button
+                    android:id="@+id/btnNew"
+                    style="@style/ToolbarBtn"
+                    android:text="@string/btn_new" />
+
+                <Button
+                    android:id="@+id/btnOpen"
+                    style="@style/ToolbarBtn"
+                    android:text="@string/btn_open" />
+
+                <Button
+                    android:id="@+id/btnSave"
+                    style="@style/ToolbarBtn"
+                    android:text="@string/btn_save" />
+
+                <Button
+                    android:id="@+id/btnSaveAs"
+                    style="@style/ToolbarBtn"
+                    android:text="@string/btn_save_as" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <Button
+            android:id="@+id/btnRun"
+            style="@style/ToolbarBtn"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_run_btn"
+            android:enabled="false"
+            android:minWidth="68dp"
+            android:text="@string/btn_preparing"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:id="@+id/toolbarDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+    <!-- Responsive Split-Pane Workspace: Horizontal (65/35) >= 600dp, Vertical (60/40) < 600dp -->
+    <LinearLayout
+        android:id="@+id/workspace"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarDivider">
+
+        <!-- Editor Pane -->
+        <LinearLayout
+            android:id="@+id/editorPane"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.65"
+            android:background="@color/bg_editor"
+            android:orientation="vertical">
+
+            <com.tinyc.ide.CCodeEditText
+                android:id="@+id/codeEditor"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:gravity="top|start"
+                android:hint="@string/editor_hint"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp"
+                android:scrollbars="vertical|horizontal"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <!-- Quick-Symbol Bar docked above soft keyboard -->
+            <HorizontalScrollView
+                android:id="@+id/symbolBarScroll"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@color/bg_toolbar"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/symbolBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <Button style="@style/SymbolKeyBtn" android:tag="__NUDGE_LEFT__" android:text="@string/sym_left" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="__NUDGE_RIGHT__" android:text="@string/sym_right" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="    " android:text="@string/sym_tab" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="{" android:text="{" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="}" android:text="}" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="(" android:text="(" />
+                    <Button style="@style/SymbolKeyBtn" android:tag=")" android:text=")" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="[" android:text="[" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="]" android:text="]" />
+                    <Button style="@style/SymbolKeyBtn" android:tag=";" android:text=";" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="*" android:text="*" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="&amp;" android:text="&amp;" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="#" android:text="#" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="&quot;" android:text="&quot;" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="%" android:text="%" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="\" android:text="\" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="/" android:text="/" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="&lt;" android:text="&lt;" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="&gt;" android:text="&gt;" />
+                    <Button style="@style/SymbolKeyBtn" android:tag="=" android:text="=" />
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/workspaceDivider"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/divider" />
+
+        <!-- Console Pane -->
+        <LinearLayout
+            android:id="@+id/consolePane"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.35"
+            android:background="@color/bg_console"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:background="@color/bg_toolbar"
+                android:gravity="center_vertical"
+                android:letterSpacing="0.08"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/console_header"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <ScrollView
+                android:id="@+id/consoleScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:scrollbars="vertical">
+
+                <TextView
+                    android:id="@+id/tvConsole"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:padding="10dp"
+                    android:textColor="@color/text_console"
+                    android:textIsSelectable="true"
+                    android:textSize="13sp" />
+            </ScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <!-- Interactive stdin input bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@color/bg_toolbar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <EditText
+                    android:id="@+id/etStdin"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:fontFamily="monospace"
+                    android:hint="@string/stdin_hint"
+                    android:imeOptions="actionSend"
+                    android:inputType="textNoSuggestions"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnSend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_toolbar_btn"
+                    android:enabled="false"
+                    android:minWidth="56dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="0dp"
+                    android:paddingBottom="0dp"
+                    android:text="@string/btn_send"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

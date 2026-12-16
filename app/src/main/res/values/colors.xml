@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_root">#121418</color>
+    <color name="bg_toolbar">#1B1F27</color>
+    <color name="bg_editor">#14171D</color>
+    <color name="bg_gutter">#101318</color>
+    <color name="bg_console">#0D0F13</color>
+    <color name="bg_button">#262C36</color>
+    <color name="bg_symbol_key">#222731</color>
+
+    <color name="divider">#2D333B</color>
+    <color name="text_primary">#E6EDF3</color>
+    <color name="text_secondary">#8B949E</color>
+    <color name="text_gutter">#6E7681</color>
+    <color name="text_console">#D0D7DE</color>
+
+    <color name="btn_run">#2EA043</color>
+    <color name="btn_stop">#DA3633</color>
+    <color name="btn_send">#1F6FEB</color>
+</resources>
